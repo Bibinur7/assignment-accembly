@@ -17,6 +17,12 @@ section .bss
     saved_qword resq 1
     saved_first resq 1
     saved_second resq 1
+    sum_result resq 1
+    diff_result resq 1
+    product_result resq 1
+    quotient_result resq 1
+    remainder_result resq 1
+    signed_result resq 1
 
 section .text
 global main
@@ -38,6 +44,29 @@ main:
     mov qword [saved_qword], rdx
     mov qword [saved_first], r8
     mov qword [saved_second], r9
+
+    ; Part C
+    mov rax, r8
+    add rax, qword [second_number]
+    mov qword [sum_result], rax
+
+    mov rax, r8
+    sub rax, r9
+    mov qword [diff_result], rax
+
+    mov rax, r8
+    imul rax, r9
+    mov qword [product_result], rax
+
+    mov rax, r8
+    xor rdx, rdx
+    div r9
+    mov qword [quotient_result], rax
+    mov qword [remainder_result], rdx
+
+    mov rax, qword [signed_number]
+    add rax, r9
+    mov qword [signed_result], rax
 
     xor rax, rax
     ret
